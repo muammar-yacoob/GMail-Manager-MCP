@@ -4,7 +4,7 @@ import path from 'path';
 import http from 'http';
 import { URL } from 'url';
 import { SCOPES } from './scopes.js';
-import { reauthCommand } from './reauth.js';
+import { reauthCommand, testingModeWarning } from './reauth.js';
 import { openBrowser } from './browser.js';
 import { getAuthSuccessHTML, getAuthFailedHTML, serveStaticAsset } from './auth-pages.js';
 import {
@@ -50,6 +50,10 @@ export async function setupAuth(): Promise<OAuth2Client> {
     }
 
     await authenticateWeb(oauth2Client);
+
+    const warning = testingModeWarning();
+    if (warning) console.error(`\nHeads up: this will not last.\n\n${warning}\n`);
+
     return oauth2Client;
 }
 
@@ -103,7 +107,15 @@ export async function getCredentials(): Promise<OAuth2Client | null> {
 
     try {
         await oauth2Client.getAccessToken();
-    } catch {
+    } catch (error) {
+        // Say why. The caller's only move is to re-authenticate, and in a headless
+        // client that surfaces as a browser timeout, so an unexplained null here
+        // sends every later diagnosis after the network instead of the token.
+        console.error(
+            `Gmail token refresh failed: ${error instanceof Error ? error.message : String(error)}`
+        );
+        const warning = testingModeWarning();
+        if (warning) console.error(warning);
         return null; // Refresh failed - the caller should re-authenticate
     }
 

@@ -13,7 +13,7 @@ import { GmailService } from "./gmail-service.js";
 import { CalendarService } from "./calendar-service.js";
 import { DriveService } from "./drive-service.js";
 import { getToolDefinitions, handleToolCall, type ToolContext } from "./tools/index.js";
-import { reauthCommand } from "./reauth.js";
+import { reauthCommand, testingModeWarning } from "./reauth.js";
 import { readFileSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
@@ -78,6 +78,9 @@ function canOpenBrowser(): boolean {
   if (process.platform === 'darwin' || process.platform === 'win32') return true;
   return Boolean(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
 }
+
+/** Append a diagnosis to an error message, or nothing when there is none to add. */
+const suffixed = (note: string | null) => (note ? `\n\n${note}` : '');
 
 const AUTH_SUCCESS_MESSAGE = `Authentication Successful!
 
@@ -146,7 +149,7 @@ export function createGmailManagerServer(): Server {
 No browser is available in this environment, so authentication cannot complete here.
 
 Run this in a terminal on a machine with a browser, then restart the client:
-  ${reauthCommand()}`);
+  ${reauthCommand()}${suffixed(testingModeWarning())}`);
       }
 
       try {
@@ -156,7 +159,7 @@ Run this in a terminal on a machine with a browser, then restart the client:
 
 Please try one of these alternatives:
 1. Use the authenticate_gmail tool in your MCP client
-2. Run npm run auth in terminal`);
+2. Run npm run auth in terminal${suffixed(testingModeWarning())}`);
       }
     }
 
