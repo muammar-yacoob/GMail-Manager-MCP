@@ -67,10 +67,37 @@ export function storedScope(credsPath: string = credentialsPath()): string | nul
     }
 }
 
+/**
+ * When Google will revoke the saved refresh token, or null when it never will.
+ *
+ * Google returns `refresh_token_expires_in` alongside the tokens only for a
+ * client whose OAuth consent screen is still in "Testing" publishing status,
+ * where every refresh token is killed exactly 7 days after consent. A published
+ * client gets no such field and no expiry, so this is the one local signal that
+ * separates "authenticated" from "authenticated until next week".
+ *
+ * Worth reading before blaming anything else: the failure it causes is a failed
+ * token refresh, which this server answers by opening a browser, which in a
+ * headless or background client surfaces as a browser/callback problem. The real
+ * cause is a date, and it is sitting in the token file the whole time.
+ */
+export function refreshTokenDeadline(credsPath: string = credentialsPath()): Date | null {
+    try {
+        const creds = JSON.parse(fs.readFileSync(credsPath, 'utf8'));
+        const ttl = creds?.refresh_token_expires_in;
+        const issuedBy = creds?.expiry_date;
+        if (typeof ttl !== 'number' || typeof issuedBy !== 'number') return null;
+        return new Date(issuedBy + ttl * 1000);
+    } catch {
+        return null;
+    }
+}
+
 export interface OAuthKeys {
     client_id: string;
     client_secret: string;
     redirect_uris?: string[];
+    project_id?: string;
 }
 
 /**
