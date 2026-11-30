@@ -1,3 +1,5 @@
+import { refreshTokenDeadline, readOAuthKeys } from './auth-paths.js';
+
 /**
  * How to tell the user to re-run authentication.
  *
@@ -34,4 +36,33 @@ export function reauthCommand(): string {
     if (overrides.length === 0) return base;
 
     return `env ${overrides.map(([k, v]) => `${k}=${v}`).join(' ')} ${base}`;
+}
+
+/**
+ * The standing warning that re-authenticating will not hold, or null when it will.
+ *
+ * Re-consenting against a Testing-status client succeeds, works for a week, and
+ * then fails identically. Telling someone to re-auth without this is telling
+ * them to repeat the same week. The console link is the actual fix, and it is
+ * one button.
+ */
+export function testingModeWarning(): string | null {
+    const deadline = refreshTokenDeadline();
+    if (!deadline) return null;
+
+    const project = (() => {
+        try { return readOAuthKeys()?.project_id; } catch { return undefined; }
+    })();
+    const audience = 'https://console.cloud.google.com/auth/audience'
+        + (project ? `?project=${project}` : '');
+
+    const when = deadline.toUTCString();
+    const state = deadline.getTime() < Date.now()
+        ? `The saved refresh token expired for this reason on ${when}.`
+        : `The saved refresh token will be revoked on ${when}.`;
+
+    return `This OAuth client is still in "Testing" publishing status, so Google revokes its `
+        + `refresh token exactly 7 days after every consent. ${state}\n\n`
+        + `Re-authenticating works, and buys exactly one more week. The fix that lasts is to `
+        + `press "Publish app" once, then authenticate again:\n  ${audience}`;
 }
