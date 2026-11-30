@@ -1,0 +1,63 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.muammar-yacoob/gmail-manager-mcp",
+  "description": "Bulk-clean your Gmail: batch delete, archive, label, real unsubscribe, filters, attachments",
+  "version": "1.9.0",
+  "websiteUrl": "https://github.com/muammar-yacoob/GMail-Manager-MCP",
+  "repository": {
+    "url": "https://github.com/muammar-yacoob/GMail-Manager-MCP",
+    "source": "github",
+    "id": "1045635539"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@spark-apps/gmail-manager-mcp",
+      "version": "1.9.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--ignore-scripts"
+        },
+        {
+          "type": "named",
+          "name": "--package",
+          "value": "@spark-apps/gmail-manager-mcp@1.9.0"
+        },
+        {
+          "type": "positional",
+          "value": "gmail-manager",
+          "valueHint": "bin"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "GMAIL_OAUTH_PATH",
+          "description": "Path to the Google OAuth client file (a Desktop-app client). Defaults to ~/.gmail-mcp/gcp-oauth.keys.json",
+          "isRequired": false,
+          "format": "filepath"
+        },
+        {
+          "name": "GMAIL_CREDENTIALS_PATH",
+          "description": "Where the saved OAuth tokens live. Defaults to ~/.gmail-mcp/credentials.json",
+          "isRequired": false,
+          "format": "filepath"
+        },
+        {
+          "name": "GMAIL_ENABLE_SEND",
+          "description": "Set to 1 to expose send_email, send_draft and resend_email. Off by default: this server composes, a human sends",
+          "isRequired": false,
+          "default": "0"
+        },
+        {
+          "name": "GMAIL_AUTH_TIMEOUT_MS",
+          "description": "How long the consent flow waits for the browser callback. Defaults to 45000",
+          "isRequired": false,
+          "default": "45000"
+        }
+      ]
+    }
+  ]
+}

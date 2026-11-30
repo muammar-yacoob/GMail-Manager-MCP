@@ -1,6 +1,7 @@
 {
   "name": "@spark-apps/gmail-manager-mcp",
-  "version": "1.8.0",
+  "version": "1.9.0",
+  "mcpName": "io.github.muammar-yacoob/gmail-manager-mcp",
   "description": "An MCP server for Gmail and Google Calendar: manage, organise and clean up your inbox, and run your calendar, from one server",
   "type": "module",
   "main": "dist/index.js",
