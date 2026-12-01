@@ -3,7 +3,7 @@
   "name": "io.github.muammar-yacoob/gmail-manager-mcp",
   "description": "Bulk-clean your Gmail: batch delete, archive, label, real unsubscribe, filters, attachments",
   "title": "Gmail Manager",
-  "version": "1.9.0",
+  "version": "1.8.0",
   "websiteUrl": "https://github.com/muammar-yacoob/GMail-Manager-MCP",
   "repository": {
     "url": "https://github.com/muammar-yacoob/GMail-Manager-MCP",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "@spark-apps/gmail-manager-mcp",
-      "version": "1.9.0",
+      "version": "1.8.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -27,7 +27,7 @@
         {
           "type": "named",
           "name": "--package",
-          "value": "@spark-apps/gmail-manager-mcp@1.9.0"
+          "value": "@spark-apps/gmail-manager-mcp@1.8.0"
         },
         {
           "type": "positional",
