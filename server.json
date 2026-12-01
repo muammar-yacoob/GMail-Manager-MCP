@@ -1,7 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.muammar-yacoob/gmail-manager-mcp",
   "description": "Bulk-clean your Gmail: batch delete, archive, label, real unsubscribe, filters, attachments",
+  "title": "Gmail Manager",
   "version": "1.9.0",
   "websiteUrl": "https://github.com/muammar-yacoob/GMail-Manager-MCP",
   "repository": {
@@ -15,7 +16,9 @@
       "identifier": "@spark-apps/gmail-manager-mcp",
       "version": "1.9.0",
       "runtimeHint": "npx",
-      "transport": { "type": "stdio" },
+      "transport": {
+        "type": "stdio"
+      },
       "runtimeArguments": [
         {
           "type": "named",
