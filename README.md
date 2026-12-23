@@ -29,6 +29,8 @@
 
 <img src="public/images/meme.png" alt="Stop sending me unnecessary emails meme" width="400">
 
+<img src="public/images/tools.gif" alt="The tools the server exposes" width="760">
+
 </div>
 
 ## ✨ What It Does
