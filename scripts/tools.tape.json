@@ -1,0 +1,15 @@
+{
+  "cols": 86,
+  "rows": 19,
+  "font_size": 19,
+  "prompt": "~/gmail-manager $ ",
+  "cwd": ".",
+  "steps": [
+    {
+      "cmd": "bun scripts/list-tools.mjs",
+      "pause": 3.0,
+      "chunk": 1
+    }
+  ],
+  "tail": 1.6
+}
